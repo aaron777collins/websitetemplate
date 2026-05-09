@@ -22,14 +22,14 @@ function PricingCard({ tier, index }: { tier: PricingTier; index: number }) {
       )}
       <Card
         className={cn(
-          'relative flex h-full flex-col transition-all duration-300',
+          'relative flex h-full flex-col overflow-visible transition-all duration-300',
           tier.highlighted
             ? 'border-indigo-500/50 shadow-2xl shadow-indigo-500/20 scale-105'
             : 'hover:border-primary/30 hover:shadow-lg hover:shadow-indigo-500/5 hover:-translate-y-1',
         )}
       >
         {tier.highlighted && (
-          <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+          <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10">
             <Badge variant="default" className="shadow-md">
               Most Popular
             </Badge>

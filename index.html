@@ -2,34 +2,54 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Apex — Build the future with the platform trusted by thousands of teams worldwide." />
     <meta name="theme-color" content="#0a0a14" />
     <title>Apex — Build the Future</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <!-- Inline theme guard: reads localStorage before React hydrates so the
-         correct theme class is on <html> from the very first paint, preventing
-         a flash of the wrong (dark/light) colour scheme. -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <script>
       (function(){
         try {
-          var t = localStorage.getItem('theme');
+          var t = localStorage.getItem('apex-theme');
           if (t === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+          } else if (!t && window.matchMedia('(prefers-color-scheme: light)').matches) {
             document.documentElement.classList.remove('dark');
             document.documentElement.classList.add('light');
           }
         } catch(e) {}
       })();
     </script>
+    <!-- Vite injects critical JS + CSS here during build — before fonts -->
+    <!-- Google Fonts: non-blocking, loaded after critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    </noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <style>
+        .apex-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a0a14;gap:24px}
+        .apex-loader-text{font-family:system-ui,-apple-system,sans-serif;font-size:22px;font-weight:900;letter-spacing:-0.5px;background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .apex-spinner{width:36px;height:36px;border:3px solid rgba(99,102,241,0.15);border-top-color:#6366f1;border-radius:50%;animation:apex-spin .7s linear infinite}
+        @keyframes apex-spin{to{transform:rotate(360deg)}}
+        .light .apex-loader{background:#fff}
+      </style>
+      <div class="apex-loader">
+        <div class="apex-loader-text">Apex</div>
+        <div class="apex-spinner"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
