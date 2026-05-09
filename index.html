@@ -21,8 +21,6 @@
         } catch(e) {}
       })();
     </script>
-    <!-- Vite injects critical JS + CSS here during build — before fonts -->
-    <!-- Google Fonts: non-blocking, loaded after critical resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" />
@@ -38,16 +36,65 @@
   </head>
   <body>
     <div id="root">
+      <!-- Static shell — shows real page content instantly, React replaces it -->
       <style>
-        .apex-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a0a14;gap:24px}
-        .apex-loader-text{font-family:system-ui,-apple-system,sans-serif;font-size:22px;font-weight:900;letter-spacing:-0.5px;background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-        .apex-spinner{width:36px;height:36px;border:3px solid rgba(99,102,241,0.15);border-top-color:#6366f1;border-radius:50%;animation:apex-spin .7s linear infinite}
-        @keyframes apex-spin{to{transform:rotate(360deg)}}
-        .light .apex-loader{background:#fff}
+        :root{--sh-bg:#0a0a14;--sh-fg:#fafafa;--sh-muted:#a1a1aa;--sh-grad:linear-gradient(135deg,#6366f1,#8b5cf6)}
+        .light{--sh-bg:#fff;--sh-fg:#0a0a14;--sh-muted:#71717a}
+        .sh{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--sh-bg);color:var(--sh-fg);min-height:100vh;-webkit-font-smoothing:antialiased}
+        .sh-nav{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;max-width:80rem;margin:0 auto;padding:0 1rem}
+        .sh-brand{font-size:1.25rem;font-weight:900;letter-spacing:-0.5px;background:var(--sh-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .sh-links{display:none;gap:2rem;align-items:center}
+        @media(min-width:768px){.sh-links{display:flex}}
+        .sh-links a{font-size:.875rem;font-weight:500;color:var(--sh-muted);text-decoration:none}
+        .sh-hero{padding:8rem 1rem 4rem;text-align:center;max-width:56rem;margin:0 auto;position:relative;overflow:hidden}
+        .sh-badge{display:inline-flex;align-items:center;gap:.375rem;padding:.375rem 1rem;border-radius:9999px;font-size:.75rem;font-weight:600;background:rgba(99,102,241,.15);color:#818cf8;margin-bottom:2rem}
+        .sh-h1{font-size:clamp(3rem,6vw,4.5rem);font-weight:900;line-height:1;letter-spacing:-0.025em;margin:0}
+        .sh-grad{background:var(--sh-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .sh-sub{margin-top:1.5rem;font-size:1.125rem;color:var(--sh-muted);max-width:42rem;margin-left:auto;margin-right:auto;line-height:1.6}
+        .sh-ctas{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+        .sh-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 2rem;border-radius:.5rem;font-size:1rem;font-weight:600;text-decoration:none;transition:transform .15s}
+        .sh-btn-primary{background:var(--sh-grad);color:#fff;box-shadow:0 10px 25px rgba(99,102,241,.25)}
+        .sh-btn-outline{border:1px solid rgba(255,255,255,.15);color:var(--sh-fg);background:transparent}
+        .light .sh-btn-outline{border-color:rgba(0,0,0,.15)}
+        .sh-proof{margin-top:2rem;font-size:.875rem;color:var(--sh-muted)}
+        .sh-orb1{position:absolute;left:50%;top:25%;width:500px;height:500px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(99,102,241,.2);filter:blur(120px);pointer-events:none}
+        .sh-orb2{position:absolute;right:25%;top:50%;width:400px;height:400px;transform:translateY(-50%);border-radius:50%;background:rgba(139,92,246,.15);filter:blur(100px);pointer-events:none}
+        @keyframes shFadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+        .sh-anim{animation:shFadeIn .4s ease-out both}
+        .sh-d1{animation-delay:.05s}.sh-d2{animation-delay:.1s}.sh-d3{animation-delay:.15s}.sh-d4{animation-delay:.2s}
       </style>
-      <div class="apex-loader">
-        <div class="apex-loader-text">Apex</div>
-        <div class="apex-spinner"></div>
+      <div class="sh">
+        <nav class="sh-nav">
+          <span class="sh-brand">Apex</span>
+          <div class="sh-links">
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </nav>
+        <section class="sh-hero">
+          <div class="sh-orb1" aria-hidden="true"></div>
+          <div class="sh-orb2" aria-hidden="true"></div>
+          <div class="sh-anim" style="position:relative;z-index:1">
+            <div class="sh-badge">&#10024; Introducing Apex 2.0</div>
+          </div>
+          <h1 class="sh-h1 sh-anim sh-d1" style="position:relative;z-index:1">
+            Build the future, <span class="sh-grad">ship faster.</span>
+          </h1>
+          <p class="sh-sub sh-anim sh-d2" style="position:relative;z-index:1">
+            Apex gives your team the infrastructure, analytics, and automation to
+            move from idea to production in record time &mdash; without sacrificing
+            quality or security.
+          </p>
+          <div class="sh-ctas sh-anim sh-d3" style="position:relative;z-index:1">
+            <a href="#pricing" class="sh-btn sh-btn-primary">Start for free &rarr;</a>
+            <a href="#features" class="sh-btn sh-btn-outline">&#9654; View demo</a>
+          </div>
+          <p class="sh-proof sh-anim sh-d4" style="position:relative;z-index:1">
+            No credit card required &middot; 14-day free trial &middot; Cancel anytime
+          </p>
+        </section>
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>

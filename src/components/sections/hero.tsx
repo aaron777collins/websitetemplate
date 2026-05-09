@@ -29,32 +29,23 @@ export function Hero() {
       <HeroBackground />
 
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <div className="hero-fade-up mb-8 flex justify-center" style={{ animationDelay: '0s' }}>
+        <div className="mb-8 flex justify-center">
           <Badge variant="default" className="gap-1.5 px-4 py-1.5 text-xs">
             <Sparkles className="h-3 w-3" />
             {hero.badge}
           </Badge>
         </div>
 
-        <h1
-          className="hero-fade-up text-5xl font-black leading-none tracking-tight text-foreground md:text-7xl"
-          style={{ animationDelay: '0.1s' }}
-        >
+        <h1 className="text-5xl font-black leading-none tracking-tight text-foreground md:text-7xl">
           {hero.title}{' '}
           <span className="gradient-text">{hero.highlight}</span>
         </h1>
 
-        <p
-          className="hero-fade-up mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl"
-          style={{ animationDelay: '0.2s' }}
-        >
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
           {hero.subtitle}
         </p>
 
-        <div
-          className="hero-fade-up mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center"
-          style={{ animationDelay: '0.3s' }}
-        >
+        <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <Button size="lg" asChild>
             <a href={hero.primaryCta.href} className="gap-2">
               {hero.primaryCta.label}
@@ -69,18 +60,12 @@ export function Hero() {
           </Button>
         </div>
 
-        <p
-          className="hero-fade-up mt-8 text-sm text-muted-foreground"
-          style={{ animationDelay: '0.4s' }}
-        >
+        <p className="mt-8 text-sm text-muted-foreground">
           No credit card required &middot; 14-day free trial &middot; Cancel anytime
         </p>
       </div>
 
-      <div
-        className="hero-fade-up relative mx-auto mt-16 max-w-5xl px-4 sm:px-6 lg:px-8"
-        style={{ animationDelay: '0.8s' }}
-      >
+      <div className="hero-fade-up relative mx-auto mt-16 max-w-5xl px-4 sm:px-6 lg:px-8" style={{ animationDelay: '0.3s' }}>
         <div className="rounded-xl border border-border/50 bg-card/80 backdrop-blur-xl shadow-2xl shadow-indigo-500/10 overflow-hidden">
           <div className="flex items-center gap-2 border-b border-border/50 px-4 py-3">
             <div className="flex gap-1.5">
