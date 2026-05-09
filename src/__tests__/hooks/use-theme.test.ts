@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useTheme } from '@/hooks/use-theme'
 
-const STORAGE_KEY = 'apex-theme'
+const STORAGE_KEY = 'novabiz-theme'
 
 describe('useTheme', () => {
   beforeEach(() => {

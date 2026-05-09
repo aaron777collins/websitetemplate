@@ -54,6 +54,6 @@ describe('Hero', () => {
 
   it('renders dashboard mockup URL text', () => {
     render(<Hero />)
-    expect(screen.getByText('app.apex.com/dashboard')).toBeInTheDocument()
+    expect(screen.getByText('app.novabiz.com/dashboard')).toBeInTheDocument()
   })
 })

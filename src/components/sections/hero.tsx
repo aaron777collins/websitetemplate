@@ -75,7 +75,7 @@ export function Hero() {
             </div>
             <div className="flex-1 text-center">
               <div className="mx-auto w-48 rounded-md bg-secondary/50 px-3 py-1 text-xs text-muted-foreground">
-                app.apex.com/dashboard
+                app.novabiz.com/dashboard
               </div>
             </div>
           </div>

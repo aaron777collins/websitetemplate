@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 
 type Theme = 'dark' | 'light'
 
-const STORAGE_KEY = 'apex-theme'
+const STORAGE_KEY = 'novabiz-theme'
 
 function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'dark'
