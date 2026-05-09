@@ -29,8 +29,8 @@ function PricingCard({ tier, index }: { tier: PricingTier; index: number }) {
         )}
       >
         {tier.highlighted && (
-          <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10">
-            <Badge variant="default" className="shadow-md">
+          <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
+            <Badge variant="default" className="bg-indigo-500 text-white border-indigo-500 shadow-lg shadow-indigo-500/30">
               Most Popular
             </Badge>
           </div>
