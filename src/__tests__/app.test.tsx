@@ -24,61 +24,64 @@ describe('App', () => {
         <App />
       </TestWrapper>,
     )
-    // Hero badge is a reliable hero identifier
+    // Hero is not lazy-loaded so getByText (synchronous) is correct here
     expect(screen.getByText('Introducing Apex 2.0')).toBeInTheDocument()
   })
 
-  it('renders the features section', () => {
+  // The sections below are wrapped in <Suspense>, so their chunks load
+  // asynchronously. findByText polls until the element appears.
+
+  it('renders the features section', async () => {
     render(
       <TestWrapper>
         <App />
       </TestWrapper>,
     )
-    expect(screen.getByText('Everything you need')).toBeInTheDocument()
+    expect(await screen.findByText('Everything you need')).toBeInTheDocument()
   })
 
-  it('renders the stats section', () => {
+  it('renders the stats section', async () => {
     render(
       <TestWrapper>
         <App />
       </TestWrapper>,
     )
-    expect(screen.getByText('By the numbers')).toBeInTheDocument()
+    expect(await screen.findByText('By the numbers')).toBeInTheDocument()
   })
 
-  it('renders the testimonials section', () => {
+  it('renders the testimonials section', async () => {
     render(
       <TestWrapper>
         <App />
       </TestWrapper>,
     )
-    expect(screen.getByText('Customer stories')).toBeInTheDocument()
+    expect(await screen.findByText('Customer stories')).toBeInTheDocument()
   })
 
-  it('renders the pricing section', () => {
+  it('renders the pricing section', async () => {
     render(
       <TestWrapper>
         <App />
       </TestWrapper>,
     )
-    expect(screen.getByText('Simple, transparent pricing')).toBeInTheDocument()
+    expect(await screen.findByText('Simple, transparent pricing')).toBeInTheDocument()
   })
 
-  it('renders the FAQ section', () => {
+  it('renders the FAQ section', async () => {
     render(
       <TestWrapper>
         <App />
       </TestWrapper>,
     )
-    expect(screen.getByText('Questions & answers')).toBeInTheDocument()
+    expect(await screen.findByText('Questions & answers')).toBeInTheDocument()
   })
 
-  it('renders the CTA banner section', () => {
+  it('renders the CTA banner section', async () => {
     render(
       <TestWrapper>
         <App />
       </TestWrapper>,
     )
-    expect(screen.getByText('Ready to build', { exact: false })).toBeInTheDocument()
+    expect(await screen.findByText('Ready to build', { exact: false })).toBeInTheDocument()
   })
 })

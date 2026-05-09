@@ -1,14 +1,19 @@
+import { lazy, Suspense } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { ThemeProvider } from '@/components/layout/theme-provider'
 import { Layout } from '@/components/layout/layout'
 import { Hero } from '@/components/sections/hero'
-import { LogoStrip } from '@/components/sections/logo-strip'
-import { Features } from '@/components/sections/features'
-import { Stats } from '@/components/sections/stats'
-import { Testimonials } from '@/components/sections/testimonials'
-import { Pricing } from '@/components/sections/pricing'
-import { FAQ } from '@/components/sections/faq'
-import { CTABanner } from '@/components/sections/cta-banner'
+
+// Below-fold sections are lazy-loaded so the initial JS bundle only needs to
+// include Hero + shared layout code. Vite code-splits each dynamic import into
+// its own chunk, which the browser can fetch after the Hero is painted.
+const LogoStrip = lazy(() => import('@/components/sections/logo-strip').then(m => ({ default: m.LogoStrip })))
+const Features = lazy(() => import('@/components/sections/features').then(m => ({ default: m.Features })))
+const Stats = lazy(() => import('@/components/sections/stats').then(m => ({ default: m.Stats })))
+const Testimonials = lazy(() => import('@/components/sections/testimonials').then(m => ({ default: m.Testimonials })))
+const Pricing = lazy(() => import('@/components/sections/pricing').then(m => ({ default: m.Pricing })))
+const FAQ = lazy(() => import('@/components/sections/faq').then(m => ({ default: m.FAQ })))
+const CTABanner = lazy(() => import('@/components/sections/cta-banner').then(m => ({ default: m.CTABanner })))
 
 export default function App() {
   return (
@@ -16,14 +21,21 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
         <Layout>
+          {/* Hero is above the fold — direct import so it is included in the
+              initial chunk and renders without waiting for any dynamic fetch. */}
           <Hero />
-          <LogoStrip />
-          <Features />
-          <Stats />
-          <Testimonials />
-          <Pricing />
-          <FAQ />
-          <CTABanner />
+          {/* null fallback keeps the page height stable while chunks load;
+              scroll animations on each section fire when the section enters
+              the viewport, which is after the bundle arrives anyway. */}
+          <Suspense fallback={null}>
+            <LogoStrip />
+            <Features />
+            <Stats />
+            <Testimonials />
+            <Pricing />
+            <FAQ />
+            <CTABanner />
+          </Suspense>
         </Layout>
       </ThemeProvider>
     </MotionConfig>

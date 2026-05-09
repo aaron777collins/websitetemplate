@@ -12,6 +12,24 @@ export default defineConfig({
     },
   },
   base: './',
+  build: {
+    rollupOptions: {
+      output: {
+        // Split heavy vendor libraries into their own chunks so the browser can
+        // cache them independently and the initial app chunk stays lean.
+        manualChunks: {
+          'framer-motion': ['framer-motion'],
+          'radix': [
+            '@radix-ui/react-dialog',
+            '@radix-ui/react-accordion',
+            '@radix-ui/react-avatar',
+            '@radix-ui/react-separator',
+            '@radix-ui/react-slot',
+          ],
+        },
+      },
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',
