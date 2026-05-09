@@ -38,7 +38,7 @@ export function FAQ() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-4 text-lg text-muted-foreground"
           >
-            Everything you need to know about Apex. Can&apos;t find the answer? Reach out to our team.
+            Everything you need to know about NovaBiz. Can&apos;t find the answer? Reach out to our team.
           </motion.p>
         </div>
 

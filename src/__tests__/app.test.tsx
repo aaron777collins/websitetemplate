@@ -10,7 +10,7 @@ describe('App', () => {
 
   it('renders the hero section', () => {
     render(<App />)
-    expect(screen.getByText('Introducing Apex 2.0')).toBeInTheDocument()
+    expect(screen.getByText('Introducing NovaBiz 2.0')).toBeInTheDocument()
   })
 
   it('renders the features section', async () => {

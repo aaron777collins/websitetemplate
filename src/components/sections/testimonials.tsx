@@ -79,7 +79,7 @@ export function Testimonials() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-4 text-lg text-muted-foreground"
           >
-            Don&apos;t take our word for it. Here&apos;s what real teams say about Apex.
+            Don&apos;t take our word for it. Here&apos;s what real teams say about NovaBiz.
           </motion.p>
         </div>
 

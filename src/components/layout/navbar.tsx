@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 
 function NavLogo() {
   return (
-    <a href="#" className="flex items-center gap-2" aria-label="Apex home">
+    <a href="#" className="flex items-center gap-2" aria-label="NovaBiz home">
       <span className="text-xl font-black tracking-tight gradient-text">{siteConfig.name}</span>
     </a>
   )

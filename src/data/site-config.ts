@@ -1,7 +1,7 @@
 import type { SiteConfig } from '@/types'
 
 export const siteConfig: SiteConfig = {
-  name: 'Apex',
+  name: 'NovaBiz',
   description:
     'Build the future with the platform trusted by thousands of teams worldwide.',
   nav: [
@@ -11,11 +11,11 @@ export const siteConfig: SiteConfig = {
     { label: 'FAQ', href: '#faq' },
   ],
   hero: {
-    badge: 'Introducing Apex 2.0',
+    badge: 'Introducing NovaBiz 2.0',
     title: 'Build the future,',
     highlight: 'ship faster.',
     subtitle:
-      'Apex gives your team the infrastructure, analytics, and automation to move from idea to production in record time — without sacrificing quality or security.',
+      'NovaBiz gives your team the infrastructure, analytics, and automation to move from idea to production in record time — without sacrificing quality or security.',
     primaryCta: { label: 'Start for free', href: '#pricing' },
     secondaryCta: { label: 'View demo', href: '#features' },
   },
@@ -92,7 +92,7 @@ export const siteConfig: SiteConfig = {
   testimonials: [
     {
       quote:
-        "Apex cut our deployment pipeline from 45 minutes to under 4. The analytics alone paid for itself in the first month — we identified a checkout bug costing us $30k/month that we'd completely missed.",
+        "NovaBiz cut our deployment pipeline from 45 minutes to under 4. The analytics alone paid for itself in the first month — we identified a checkout bug costing us $30k/month that we'd completely missed.",
       author: 'Sarah Chen',
       role: 'VP of Engineering',
       company: 'Streamline Inc.',
@@ -100,7 +100,7 @@ export const siteConfig: SiteConfig = {
     },
     {
       quote:
-        "I've evaluated every platform in this space. Apex is the only one where the security team didn't push back. SOC 2, RBAC, audit logs — everything we needed was already there, not bolted on.",
+        "I've evaluated every platform in this space. NovaBiz is the only one where the security team didn't push back. SOC 2, RBAC, audit logs — everything we needed was already there, not bolted on.",
       author: 'Marcus Thompson',
       role: 'CTO',
       company: 'Fortress Financial',
@@ -108,7 +108,7 @@ export const siteConfig: SiteConfig = {
     },
     {
       quote:
-        'We onboarded 50 new team members last quarter and not a single support ticket about Apex. The UX is so intuitive that people just get it. That is rare and genuinely valuable.',
+        'We onboarded 50 new team members last quarter and not a single support ticket about NovaBiz. The UX is so intuitive that people just get it. That is rare and genuinely valuable.',
       author: 'Priya Nair',
       role: 'Head of Product',
       company: 'Orbit Labs',
@@ -184,7 +184,7 @@ export const siteConfig: SiteConfig = {
     {
       question: 'Is there a free trial available?',
       answer:
-        'Yes — every paid plan comes with a 14-day free trial, no credit card required. You get full access to all features on your chosen tier so you can evaluate Apex with real workloads.',
+        'Yes — every paid plan comes with a 14-day free trial, no credit card required. You get full access to all features on your chosen tier so you can evaluate NovaBiz with real workloads.',
     },
     {
       question: 'How does the "events" limit work?',
@@ -192,9 +192,9 @@ export const siteConfig: SiteConfig = {
         'An event is any tracked action in your application — page views, button clicks, API calls, custom events you define. Events are counted per calendar month and reset on the 1st. If you exceed your limit, we notify you before applying overage charges.',
     },
     {
-      question: 'What security certifications does Apex hold?',
+      question: 'What security certifications does NovaBiz hold?',
       answer:
-        'Apex is SOC 2 Type II certified and GDPR compliant. We undergo annual penetration testing by a third-party firm. All data is encrypted at rest (AES-256) and in transit (TLS 1.3). Our security report is available on request.',
+        'NovaBiz is SOC 2 Type II certified and GDPR compliant. We undergo annual penetration testing by a third-party firm. All data is encrypted at rest (AES-256) and in transit (TLS 1.3). Our security report is available on request.',
     },
     {
       question: 'Do you offer discounts for annual billing?',
@@ -210,7 +210,7 @@ export const siteConfig: SiteConfig = {
   cta: {
     title: 'Ready to build the future?',
     subtitle:
-      'Join over 12,000 teams using Apex to ship faster, scale smarter, and delight their customers.',
+      'Join over 12,000 teams using NovaBiz to ship faster, scale smarter, and delight their customers.',
     buttonLabel: 'Get started for free',
     buttonHref: '#pricing',
   },
@@ -263,7 +263,7 @@ export const siteConfig: SiteConfig = {
       { icon: 'Linkedin', href: '#', label: 'LinkedIn' },
       { icon: 'Youtube', href: '#', label: 'YouTube' },
     ],
-    copyright: `© ${new Date().getFullYear()} Apex Technologies, Inc. All rights reserved.`,
+    copyright: `© ${new Date().getFullYear()} NovaBiz Technologies, Inc. All rights reserved.`,
     newsletter: {
       title: 'Stay in the loop',
       subtitle: 'Get product updates, tips, and insights delivered to your inbox.',

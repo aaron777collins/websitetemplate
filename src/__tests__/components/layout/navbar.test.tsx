@@ -26,7 +26,7 @@ describe('Navbar', () => {
 
   it('has proper ARIA label on logo link', () => {
     render(<Navbar />)
-    expect(screen.getByRole('link', { name: 'Apex home' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'NovaBiz home' })).toBeInTheDocument()
   })
 
   it('theme toggle button exists', () => {
